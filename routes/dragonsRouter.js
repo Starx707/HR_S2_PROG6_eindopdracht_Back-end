@@ -35,8 +35,40 @@ router.get("/", async (req, res) => {
     res.json(dragonCollection);
 });
 
+router.options("/", (req, res) => {
+    res.header("Allow", "GET, POST, OPTION");
+    res.status(204).send();
+})
+
+
+//POST overload for SEED method
+router.post("/", (req, res, next) => {
+
+    if (req.body?.method && req.body?.method === "SEED") {
+        //const notes = []
+
+        //await Note.deleteMany({})
+
+        //the amount of times to run seeder code, if data in the body and if amount is there then use that otherwise 10
+        //const amount = req.body?.amount ?? 10;
+
+        const fakeData = Dragon({
+            species: faker.lorem.slug(5),
+            desc: faker.lorem.text(),
+            dClass: faker.person.firstName(),
+            flock: faker.lorem.slug(1),
+            origin: faker.lorem.slug(1),
+            trainability: faker.number.int(10)
+        });
+        fakeData.save();
+        res.json(fakeData)
+    } else {
+        next();
+    }
+})
+
 router.post("/", (req, res) => {
-    const dragon = dragon({
+    const dragon = Dragon({
         species: req.body.species,
         desc: req.body.desc,
         dClass: req.body.dClass,
@@ -48,16 +80,14 @@ router.post("/", (req, res) => {
     res.json(dragon)
 })
 
-router.options("/", (req, res) => {
-    res.header("Allow", "GET, POST, OPTION");
-    res.status(204).send();
-    //maybe a check on the input?
-})
-
-
+//Normal post
 router.post("/seed", (req, res) => {
     // TODO: edit the data of dragon to match the model!!
-    const fakeData = dragon({
+
+    //empty previous
+    //for loop for more data to be made
+
+    const fakeData = Dragon({
         species: faker.lorem.slug(5),
         desc: faker.lorem.text(),
         dClass: faker.person.firstName(),

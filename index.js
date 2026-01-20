@@ -2,7 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import router from "./routes/dragonsRouter.js"
 
-// TODO: add middleware & a null check (if something has been deleted)
+// TODO: null check (if something has been deleted)
 
 
 const app = express();
@@ -10,9 +10,8 @@ const app = express();
 try {
     await mongoose.connect(process.env.MONGODB_URI);
 
-    // TODO: middleware toevoegen voor urlencoded en json parsen
-    //app.middleware
-
+    app.use(express.json());
+    app.use(express.urlencoded({extended: true}));
     app.use("/dragons", router);
 
 } catch (e) {
