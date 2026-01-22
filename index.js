@@ -2,7 +2,7 @@ import express from "express";
 import mongoose from "mongoose";
 import router from "./routes/dragonsRouter.js"
 
-// TODO: null check (if something has been deleted)
+// null check (if something has been deleted)
 
 
 const app = express();
@@ -12,6 +12,8 @@ try {
 
     app.use(express.json());
     app.use(express.urlencoded({extended: true}));
+    // app.use(cors({}))
+    // app.options()
     app.use("/dragons", router);
 
 } catch (e) {
